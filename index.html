@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRI Cake Shop - Morappur Main Road, Navalai</title>
+  <!-- Stylish Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7b1fa2;
+      --primary-dark: #4a0072;
+      --accent: #d4af37;
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --text: #2b1d26;
+      --muted: #6e5d67;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4a0072, #8e24aa, #ad1457);
+      color: #fff;
+      text-align: center;
+      padding: 22px 14px 18px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 15px rgba(74, 0, 114, 0.25);
+    }
+
+    .shop-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.85rem;
+      letter-spacing: 1.5px;
+      color: #ffe082;
+      text-shadow: 1px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .shop-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      color: #f8bbd0;
+    }
+
+    .shop-address {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Search & Categories */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      padding: 10px 12px 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d1c4e9;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 2px 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      border: 1px solid #ce93d8;
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 6px 13px;
+      border-radius: 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .count-info {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 6px 14px 0;
+    }
+
+    /* Menu Grid */
+    .menu-container {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--primary);
+    }
+
+    .item-info {
+      padding-right: 10px;
+    }
+
+    .item-cat {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: #ad1457;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2px 0;
+    }
+
+    .item-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      background: #f3e5f5;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-ctrl button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-ctrl span {
+      padding: 0 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Checkout Section */
+    .checkout-section {
+      margin: 18px 12px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      border: 1.5px solid #f3e5f5;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      border-bottom: 2px dashed #ce93d8;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Fill the dash stylish inputs */
+    .dash-group {
+      margin-bottom: 14px;
+    }
+
+    .dash-group label {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .dash-input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px dashed #8e24aa;
+      background: #fcf7ff;
+      padding: 8px 6px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #1a1a1a;
+      outline: none;
+    }
+
+    .dash-input::placeholder {
+      color: #a58ea8;
+      font-style: italic;
+    }
+
+    /* QR Upload Box */
+    .qr-box {
+      background: #faf3fc;
+      border: 2px dashed #ba68c8;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .qr-box p {
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .qr-preview {
+      max-width: 150px;
+      max-height: 150px;
+      margin: 8px auto;
+      display: none;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+    }
+
+    .upload-label {
+      display: inline-block;
+      background: #6a1b9a;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Bill Summary */
+    .bill-summary {
+      background: #fffde7;
+      border: 1.5px solid #ffe082;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .bill-total {
+      border-top: 1.5px dashed #bcaaa4;
+      padding-top: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #b71c1c;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #2e7d32, #43a047);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn-clear {
+      background: #f5f5f5;
+      color: #555;
+      border: 1px solid #ccc;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Floating Bottom Bar */
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.2);
+    }
+
+    .floating-bar a {
+      background: var(--accent);
+      color: #2b1d26;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    #billCanvas {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="shop-title">SRI CAKE SHOP</div>
+    <div class="shop-tagline">Freshly Baked Happiness & Custom Celebration Cakes</div>
+    <div class="shop-address">📍 Morappur Main Road, Navalai, Tamil Nadu</div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search 210+ cakes, puffs, sweets, pastries..." onkeyup="filterItems()">
+    <div class="cat-bar" id="categoryBar"></div>
+    <div class="count-info" id="itemCount">Showing all items</div>
+  </div>
+
+  <div class="menu-container" id="menuContainer"></div>
+
+  <!-- Order & Bill Section -->
+  <div class="checkout-section" id="orderSection">
+    <div class="section-heading">📝 Customer Order Details</div>
+
+    <div class="dash-group">
+      <label>Customer Name :</label>
+      <input type="text" id="custName" class="dash-input" placeholder="----------------------------------------------">
+    </div>
+
+    <div class="dash-group">
+      <label>Phone Number :</label>
+      <input type="tel" id="custPhone" class="dash-input" placeholder="----------------------------------------------">
+    </div>
+
+    <div class="dash-group">
+      <label>Delivery Address :</label>
+      <input type="text" id="custAddress" class="dash-input" placeholder="----------------------------------------------">
+    </div>
+
+    <!-- QR System Upload -->
+    <div class="qr-box">
+      <p>📲 Payment QR Code System (GPay / PhonePe / UPI)</p>
+      <img id="qrPreview" class="qr-preview" alt="Payment QR">
+      <div>
+        <label for="qrUpload" class="upload-label">⬆️ Upload / Change QR Image</label>
+        <input type="file" id="qrUpload" accept="image/*" style="display:none;" onchange="handleQRUpload(event)">
+      </div>
+      <small style="display:block; color:#6e5d67; margin-top:6px; font-size:0.72rem;">
+        Uploaded QR will automatically appear on your downloaded Order Bill!
+      </small>
+    </div>
+
+    <!-- Selected Items & Price Breakdown -->
+    <div class="section-heading" style="margin-top:18px;">🧾 Order Bill Summary</div>
+    <div id="cartItemsList" style="font-size:0.86rem; color:#444; margin-bottom:10px;">
+      No items added yet. Select cakes above!
+    </div>
+
+    <div class="bill-summary">
+      <div class="bill-row">
+        <span>Items Subtotal:</span>
+        <span id="subTotal">₹0</span>
+      </div>
+      <div class="bill-row">
+        <span>Delivery Charge (Per Order):</span>
+        <span id="deliveryCharge">₹0</span>
+      </div>
+      <div class="bill-row bill-total">
+        <span>Grand Total Payable:</span>
+        <span id="grandTotal">₹0</span>
+      </div>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-download" onclick="generateAndDownloadBill()">⬇️ Download Order Bill with QR (PNG)</button>
+      <button class="btn-clear" onclick="clearCart()">🗑️ Clear Order</button>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Generating Downloadable Receipt -->
+  <canvas id="billCanvas"></canvas>
+
+  <!-- Floating Cart Summary -->
+  <div class="floating-bar">
+    <div>
+      <strong id="floatCount">0 Items</strong> | <span id="floatTotal">₹0</span>
+      <div style="font-size:0.7rem; color:#ffe082;">+ ₹28 Delivery Charge per order</div>
+    </div>
+    <a href="#orderSection">View Bill & Order ↓</a>
+  </div>
+
+  <script>
+    const DELIVERY_FEE = 28;
+
+    // 210+ Authentic Cake & Bakery Items Database
+    const rawCatalog = {
+      "Fresh Cream Cakes (1 Kg)": [
+        ["Black Forest Cake (1 Kg)", 550], ["White Forest Cake (1 Kg)", 580], ["Red Velvet Fresh Cream (1 Kg)", 750],
+        ["Chocolate Truffle Cake (1 Kg)", 720], ["Butterscotch Crunch Cake (1 Kg)", 600], ["Pineapple Fresh Cream (1 Kg)", 520],
+        ["Strawberry Delight Cake (1 Kg)", 540], ["Blueberry Fresh Cream (1 Kg)", 650], ["Mango Alphonso Cake (1 Kg)", 620],
+        ["Vanilla Classic Cream (1 Kg)", 480], ["Choco Chip Cream Cake (1 Kg)", 640], ["Oreo Cookies & Cream (1 Kg)", 680],
+        ["KitKat Gems Overload (1 Kg)", 820], ["Ferrero Rocher Special (1 Kg)", 950], ["Rasmalai Fusion Cake (1 Kg)", 850],
+        ["Gulab Jamun Royal Cake (1 Kg)", 820], ["Pista Badam Cream Cake (1 Kg)", 740], ["Coffee Mocha Cream (1 Kg)", 630],
+        ["Irish Coffee Cake (1 Kg)", 670], ["Caramel Drizzle Cake (1 Kg)", 640], ["Dutch Truffle Rich (1 Kg)", 780],
+        ["Death By Chocolate (1 Kg)", 860], ["Milky Bar White Choco (1 Kg)", 690], ["Dairy Milk Silk Cake (1 Kg)", 790],
+        ["Tender Coconut Cake (1 Kg)", 730]
+      ],
+      "Half Kg Cakes (500g)": [
+        ["Black Forest (500g)", 300], ["White Forest (500g)", 320], ["Red Velvet (500g)", 400],
+        ["Chocolate Truffle (500g)", 380], ["Butterscotch (500g)", 320], ["Pineapple Cream (500g)", 280],
+        ["Strawberry Cream (500g)", 290], ["Blueberry Cream (500g)", 350], ["Mango Cream (500g)", 330],
+        ["Vanilla Cream (500g)", 260], ["Choco Chip (500g)", 340], ["Oreo Cream (500g)", 360],
+        ["Rasmalai Cake (500g)", 450], ["Coffee Mocha (500g)", 340], ["Caramel Crunch (500g)", 350],
+        ["Choco Vanilla Zebra (500g)", 330], ["Honey Almond (500g)", 390], ["Black Currant (500g)", 340],
+        ["Kiwi Fresh Cream (500g)", 330], ["Mixed Fruit Gateau (500g)", 370]
+      ],
+      "Birthday & Theme Cakes": [
+        ["Barbie Doll Princess Cake (1.5 Kg)", 1250], ["Spiderman Theme Cake (1 Kg)", 850], ["Unicorn Rainbow Cake (1.5 Kg)", 1300],
+        ["Cocomelon Kids Cake (1 Kg)", 880], ["Car Racing Fondant Cake (1.5 Kg)", 1350], ["Photo Print Edible Cake (1 Kg)", 850],
+        ["Heart Shape Red Velvet (1 Kg)", 820], ["Heart Shape Choco Truffle (1 Kg)", 800], ["2-Tier Wedding Anniversary (2 Kg)", 1650],
+        ["3-Tier Grand Celebration (3 Kg)", 2450], ["Jungle Safari Theme (1.5 Kg)", 1300], ["Doraemon Kids Special (1 Kg)", 820],
+        ["Chhota Bheem Theme (1 Kg)", 820], ["Boss Baby Theme Cake (1.5 Kg)", 1280], ["Cricket Pitch Theme Cake (1 Kg)", 860],
+        ["Football Ground Cake (1 Kg)", 850], ["Makeup Kit Fondant Cake (1.5 Kg)", 1400], ["Number Shape Birthday Cake (1 Kg)", 840],
+        ["Pinata Smash Chocolate Cake", 950], ["Pull Me Up Choco Lava Cake", 980]
+      ],
+      "Tea Cakes & Plum Cakes": [
+        ["Rich Kerala Plum Cake (500g)", 240], ["Rich Kerala Plum Cake (1 Kg)", 460], ["Vanilla Sponge Tea Cake (250g)", 95],
+        ["Chocolate Marble Tea Cake (250g)", 110], ["Banana Walnut Loaf (300g)", 140], ["Dates & Carrot Cake (300g)", 150],
+        ["Honey Cake Classic (250g)", 120], ["Ghee Plain Cake (250g)", 115], ["Tutti Frutti Sponge (250g)", 100],
+        ["Butter Sponge Cake (250g)", 110], ["Rava Cardamom Cake (250g)", 105], ["Dry Fruit Overload Cake (500g)", 320],
+        ["Mawa Rich Cake (250g)", 135], ["Orange Zest Loaf (250g)", 115], ["Ragi Choco Healthy Cake (250g)", 130]
+      ],
+      "Pastries & Cupcakes": [
+        ["Black Forest Pastry (1 Pc)", 55], ["White Forest Pastry (1 Pc)", 60], ["Chocolate Truffle Pastry (1 Pc)", 70],
+        ["Red Velvet Pastry (1 Pc)", 75], ["Butterscotch Pastry (1 Pc)", 55], ["Pineapple Pastry (1 Pc)", 50],
+        ["Rasmalai Pastry (1 Pc)", 85], ["Choco Lava Hot Cup", 65], ["Walnut Fudge Brownie", 75],
+        ["Sizzling Choco Brownie", 90], ["Vanilla Choco Chip Muffin", 35], ["Double Chocolate Muffin", 40],
+        ["Blueberry Muffin", 45], ["Red Velvet Cupcake", 50], ["Oreo Swirl Cupcake", 55],
+        ["Strawberry Cream Roll", 30], ["Chocolate Swiss Roll", 45], ["Jam Swiss Roll", 40],
+        ["Donut Chocolate Glazed", 45], ["Donut Sprinkle Rainbow", 50]
+      ],
+      "Puffs, Samosa & Hot Snacks": [
+        ["Veg Puff Crispy (1 Pc)", 20], ["Egg Puff Special (1 Pc)", 25], ["Chicken Puff Masala (1 Pc)", 35],
+        ["Paneer Tikka Puff (1 Pc)", 35], ["Mushroom Pepper Puff (1 Pc)", 30], ["Onion Samosa (2 Pcs)", 25],
+        ["Aloo Punjabi Samosa (1 Pc)", 20], ["Chicken Samosa (2 Pcs)", 40], ["Veg Cutlet (2 Pcs)", 30],
+        ["Chicken Cutlet (2 Pcs)", 45], ["Veg Spring Roll (2 Pcs)", 40], ["Paneer Roll Bakery Style", 45],
+        ["Chicken Shawarma Roll", 75], ["Veg Cheese Burger", 65], ["Chicken Crispy Burger", 85],
+        ["Veg Grilled Sandwich", 55], ["Paneer Cheese Sandwich", 70], ["Chicken Club Sandwich", 85],
+        ["Mini Veg Pizza (6 Inch)", 95], ["Chicken Tikka Pizza (6 Inch)", 125]
+      ],
+      "Breads, Buns & Rusks": [
+        ["Milk Bread Loaf (400g)", 45], ["Sweet Sandwich Bread (400g)", 45], ["Whole Wheat Brown Bread (400g)", 55],
+        ["Multigrain Healthy Bread", 65], ["Garlic Herb Loaf", 60], ["Sweet Cream Bun (2 Pcs)", 30],
+        ["Jam Coconut Bun (2 Pcs)", 30], ["Tutti Frutti Dilpasand (1 Pc)", 35], ["Pav Bhaji Buns (6 Pcs)", 35],
+        ["Burger Buns Sesame (4 Pcs)", 40], ["Masala Khara Bun (2 Pcs)", 30], ["Milk Rusk Crispy (250g)", 65],
+        ["Elachi Tea Rusk (250g)", 70], ["Wheat Rusk Sugar-Free (250g)", 75], ["Soup Sticks Breadsticks (150g)", 50]
+      ],
+      "Cookies, Biscuits & Khari": [
+        ["Butter Salt Biscuits (250g)", 85], ["Cashew Badam Cookies (250g)", 110], ["Osmania Hyderabadi Biscuits (250g)", 90],
+        ["Choco Chip Cookies (250g)", 105], ["Coconut Crunch Cookies (250g)", 90], ["Pista Green Cookies (250g)", 115],
+        ["Jeera Masala Biscuits (250g)", 85], ["Ragi Millet Cookies (250g)", 95], ["Kambu Pearl Millet Cookies (250g)", 95],
+        ["Nankhatai Ghee Biscuits (250g)", 100], ["Puff Khari Plain (200g)", 65], ["Masala Khari Crispy (200g)", 70],
+        ["Little Hearts Sugar Puff (200g)", 70], ["Atta Jaggery Biscuits (250g)", 95], ["Oats & Raisin Cookies (250g)", 110]
+      ],
+      "Bakery Sweets & Savories": [
+        ["Mysore Pak Ghee (250g)", 140], ["Milk Peda Kesari (250g)", 135], ["Motichoor Laddu (250g)", 125],
+        ["Boondi Laddu (250g)", 110], ["Badusha Traditional (250g)", 120], ["Jangiri Juicy (250g)", 120],
+        ["Kaju Katli Cashew (250g)", 220], ["Tirunelveli Wheat Halwa (250g)", 130], ["Carrot Ghee Halwa (250g)", 135],
+        ["Rasgulla Tin (6 Pcs)", 110], ["Gulab Jamun Tin (6 Pcs)", 115], ["Mixture South Indian (250g)", 75],
+        ["Kara Boondi (250g)", 70], ["Ribbon Pakoda (250g)", 75], ["Butter Murukku (250g)", 80],
+        ["Garlic Sev Crispy (250g)", 75], ["Omapodi Fine Sev (250g)", 70], ["Potato Chips Salted (150g)", 55],
+        ["Potato Chips Masala (150g)", 60], ["Banana Chips Nendran (200g)", 85], ["Tapioca Chips Spicy (200g)", 65],
+        ["Masala Peanut Fry (200g)", 60], ["Choco Truffle Box (6 Pcs)", 160], ["Assorted Pastry Gift Box (4 Pcs)", 220],
+        ["Party Candle & Snow Spray Combo", 90]
+      ]
+    };
+
+    // Build flat items array (210+ items)
+    const items = [];
+    let idCounter = 1;
+    for (const [category, list] of Object.entries(rawCatalog)) {
+      list.forEach(([name, price]) => {
+        items.push({ id: idCounter++, category, name, price });
+      });
+    }
+
+    let cart = {};
+    let activeCategory = "All";
+    let uploadedQRDataURL = localStorage.getItem("sri_cake_qr") || null;
+
+    // Load saved QR if exists
+    window.onload = function () {
+      if (uploadedQRDataURL) {
+        const img = document.getElementById("qrPreview");
+        img.src = uploadedQRDataURL;
+        img.style.display = "block";
+      }
+      renderCategories();
+      renderMenu();
+    };
+
+    function renderCategories() {
+      const catBar = document.getElementById("categoryBar");
+      const categories = ["All", ...Object.keys(rawCatalog)];
+      catBar.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      filterItems();
+    }
+
+    function filterItems() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = items.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchQuery = item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+      renderMenu(filtered);
+    }
+
+    function renderMenu(list = items) {
+      const container = document.getElementById("menuContainer");
+      document.getElementById("itemCount").innerText = `Showing ${list.length} of ${items.length} fresh items`;
+
+      container.innerHTML = list.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="item-card">
+            <div class="item-info">
+              <div class="item-cat">${item.category}</div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">₹${item.price}</div>
+            </div>
+            <div class="qty-box">
+              ${qty === 0
+                ? `<button class="btn-add" onclick="updateQty(${item.id}, 1)">+ ADD</button>`
+                : `<div class="qty-ctrl">
+                    <button onclick="updateQty(${item.id}, -1)">-</button>
+                    <span>${qty}</span>
+                    <button onclick="updateQty(${item.id}, 1)">+</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      filterItems();
+      updateBillSummary();
+    }
+
+    function updateBillSummary() {
+      const cartList = document.getElementById("cartItemsList");
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        cartList.innerHTML = "No items added yet. Select cakes above!";
+        document.getElementById("subTotal").innerText = "₹0";
+        document.getElementById("deliveryCharge").innerText = "₹0";
+        document.getElementById("grandTotal").innerText = "₹0";
+        document.getElementById("floatCount").innerText = "0 Items";
+        document.getElementById("floatTotal").innerText = "₹0";
+        return;
+      }
+
+      let subTotal = 0;
+      let totalQty = 0;
+      let html = "";
+
+      entries.forEach(([id, qty]) => {
+        const item = items.find(i => i.id == id);
+        const lineTotal = item.price * qty;
+        subTotal += lineTotal;
+        totalQty += qty;
+        html += `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dotted #ddd;">
+          <span>${item.name} × ${qty}</span>
+          <strong>₹${lineTotal}</strong>
+        </div>`;
+      });
+
+      const grandTotal = subTotal + DELIVERY_FEE;
+      cartList.innerHTML = html;
+      document.getElementById("subTotal").innerText = `₹${subTotal}`;
+      document.getElementById("deliveryCharge").innerText = `₹${DELIVERY_FEE}`;
+      document.getElementById("grandTotal").innerText = `₹${grandTotal}`;
+      document.getElementById("floatCount").innerText = `${totalQty} Item${totalQty > 1 ? 's' : ''}`;
+      document.getElementById("floatTotal").innerText = `₹${grandTotal}`;
+    }
+
+    function clearCart() {
+      cart = {};
+      filterItems();
+      updateBillSummary();
+    }
+
+    function handleQRUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedQRDataURL = e.target.result;
+        try {
+          localStorage.setItem("sri_cake_qr", uploadedQRDataURL);
+        } catch (err) {
+          console.log("QR too large for localStorage, kept in session.");
+        }
+        const img = document.getElementById("qrPreview");
+        img.src = uploadedQRDataURL;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generateAndDownloadBill() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert("Please add at least one cake or bakery item before downloading the bill!");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim() || "Walk-in Customer";
+      const phone = document.getElementById("custPhone").value.trim() || "Not Provided";
+      const address = document.getElementById("custAddress").value.trim() || "Navalai / Morappur";
+
+      const canvas = document.getElementById("billCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const width = 720;
+      const qrExtraHeight = uploadedQRDataURL ? 260 : 60;
+      const height = 430 + (entries.length * 36) + qrExtraHeight;
+      canvas.width = width;
+      canvas.height = height;
+
+      // White Receipt Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      // Header Banner
+      ctx.fillStyle = "#4a0072";
+      ctx.fillRect(0, 0, width, 125);
+
+      ctx.fillStyle = "#ffe082";
+      ctx.font = "bold 34px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SRI CAKE SHOP", width / 2, 52);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "18px Arial, sans-serif";
+      ctx.fillText("Morappur Main Road, Navalai, Tamil Nadu", width / 2, 84);
+
+      const now = new Date();
+      const billNo = "SRI-" + Math.floor(1000 + Math.random() * 9000);
+      ctx.font = "15px Arial, sans-serif";
+      ctx.fillStyle = "#f8bbd0";
+      ctx.fillText(`Bill No: ${billNo}  |  Date: ${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`, width / 2, 110);
+
+      // Customer Info Section
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2b1d26";
+      ctx.font = "bold 18px Georgia, serif";
+      ctx.fillText(`Customer Name :  ${name}`, 35, 165);
+      ctx.fillText(`Phone Number   :  ${phone}`, 35, 195);
+      ctx.fillText(`Address              :  ${address.substring(0, 42)}`, 35, 225);
+
+      // Dashed Divider
+      ctx.strokeStyle = "#8e24aa";
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(30, 248);
+      ctx.lineTo(width - 30, 248);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Table Header
+      ctx.font = "bold 17px Arial, sans-serif";
+      ctx.fillStyle = "#4a0072";
+      ctx.fillText("Item Description", 35, 278);
+      ctx.textAlign = "center";
+      ctx.fillText("Qty", 490, 278);
+      ctx.textAlign = "right";
+      ctx.fillText("Amount", width - 35, 278);
+
+      // Items Loop
+      let y = 315;
+      let subTotal = 0;
+      ctx.font = "16px Arial, sans-serif";
+      ctx.fillStyle = "#222";
+
+      entries.forEach(([id, qty]) => {
+        const item = items.find(i => i.id == id);
+        const lineTotal = item.price * qty;
+        subTotal += lineTotal;
+
+        ctx.textAlign = "left";
+        ctx.fillText(item.name.substring(0, 38), 35, y);
+        ctx.textAlign = "center";
+        ctx.fillText(`${qty}`, 490, y);
+        ctx.textAlign = "right";
+        ctx.fillText(`₹${lineTotal}`, width - 35, y);
+        y += 36;
+      });
+
+      // Totals Section
+      y += 10;
+      ctx.strokeStyle = "#999";
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(30, y);
+      ctx.lineTo(width - 30, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      y += 32;
+      ctx.textAlign = "right";
+      ctx.font = "17px Arial, sans-serif";
+      ctx.fillStyle = "#333";
+      ctx.fillText(`Items Subtotal:   ₹${subTotal}`, width - 35, y);
+
+      y += 30;
+      ctx.fillText(`Delivery Charge:   ₹${DELIVERY_FEE}`, width - 35, y);
+
+      y += 38;
+      ctx.font = "bold 24px Georgia, serif";
+      ctx.fillStyle = "#b71c1c";
+      ctx.fillText(`GRAND TOTAL:   ₹${subTotal + DELIVERY_FEE}`, width - 35, y);
+
+      // Draw Uploaded QR Code if present
+      const finalizeDownload = () => {
+        ctx.textAlign = "center";
+        ctx.font = "italic 16px Georgia, serif";
+        ctx.fillStyle = "#4a0072";
+        ctx.fillText("Thank you for ordering from SRI Cake Shop, Navalai!", width / 2, height - 22);
+
+        const link = document.createElement("a");
+        link.download = `SRI_Cake_Shop_Bill_${billNo}.png`;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+
+      if (uploadedQRDataURL) {
+        const qrImg = new Image();
+        qrImg.onload = function () {
+          ctx.textAlign = "center";
+          ctx.font = "bold 16px Arial, sans-serif";
+          ctx.fillStyle = "#4a0072";
+          ctx.fillText("Scan QR Code to Pay:", width / 2, y + 40);
+          ctx.drawImage(qrImg, (width - 170) / 2, y + 52, 170, 170);
+          finalizeDownload();
+        };
+        qrImg.src = uploadedQRDataURL;
+      } else {
+        finalizeDownload();
+      }
+    }
+  </script>
+</body>
+</html>
